@@ -1,0 +1,204 @@
+/* Deep-sea configuration block: one undivided block with the 深海主题配置
+ * header, a left/right two-column grid (left: brightness pair + ocean
+ * ambience; right: wind radar), and full-width calm-time plus wind-front
+ * rows below the grid. Columns share no divider line. */
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--dsw-alias-border-l2);
+}
+
+.header {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  color: var(--dsw-alias-label-primary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 28px;
+}
+
+.left,
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.full {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* Slider row: name left, track middle, live value box right. */
+.row {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) 64px;
+  align-items: center;
+  column-gap: 10px;
+  min-width: 0;
+}
+
+.name {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-primary);
+  white-space: normal;
+}
+
+.trackColumn {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Pointer-driven slider. The outer div is the full 28px hit area; the visible
+ * 4px track is its ::before layer. No native range input is involved, so the
+ * thumb follows pointermove 1:1. */
+.slider {
+  width: 100%;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  touch-action: none;
+  outline: none;
+  user-select: none;
+  cursor: pointer;
+}
+
+.sliderTrack {
+  position: relative;
+  width: 100%;
+  height: 14px;
+  display: flex;
+  align-items: center;
+}
+
+.sliderTrack::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--dsw-static-neutral-bluish-900, rgb(27, 27, 28));
+}
+
+/* Calm-time track: 10-100s occupy slider positions 0-90 of 120 (the left
+ * 75% of the track) at full thickness, a thin segment covers the no-rest
+ * gap, and a grey dot marks the 不停滞 detent at the right end. */
+.trackGapped::before {
+  right: auto;
+  width: calc(100% * 90 / 120);
+}
+
+.gapThin {
+  position: absolute;
+  top: 50%;
+  right: 5px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--dsw-static-neutral-bluish-900, rgb(27, 27, 28));
+  opacity: 0.45;
+  transform: translateY(-50%);
+}
+
+.endDot {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--dsw-static-neutral-bluish-900, rgb(27, 27, 28));
+  opacity: 0.65;
+  transform: translate(50%, -50%);
+}
+
+.sliderThumb {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--dsw-static-neutral-bluish-400, rgb(173, 178, 184));
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 3px transparent;
+}
+
+.slider:hover .sliderThumb {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.slider:active .sliderThumb {
+  transform: translate(-50%, -50%) scale(1.18);
+  box-shadow: 0 0 0 4px var(--dsw-alias-interactive-bg-hover);
+}
+
+.slider:focus-visible .sliderThumb {
+  outline: 2px solid var(--dsw-static-neutral-bluish-500, rgb(151, 157, 166));
+  outline-offset: 2px;
+}
+
+.value {
+  justify-self: stretch;
+  min-width: 0;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 6px;
+  padding: 3px 6px;
+  background: var(--dsw-alias-bg-module-platform);
+  text-align: center;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  outline: none;
+}
+
+.value:focus {
+  border-color: var(--dsw-alias-state-business-primary);
+}
+
+.ticks {
+  position: relative;
+  height: 14px;
+  margin-top: 2px;
+  font-size: 10px;
+  line-height: 14px;
+  color: var(--dsw-alias-label-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.ticks > span {
+  position: absolute;
+  top: 0;
+  white-space: nowrap;
+}
+
+.ticks > span:first-child {
+  left: 0;
+}
+
+.ticks > span:last-child {
+  right: 0;
+}
+
+/* Calm-time labels: 100s sits at the right end of the draggable 10-100s
+ * range (position 90 of 120 = 75% of the track); 不停滞 sits at the detent. */
+.ticksGapped > span:nth-child(2) {
+  left: calc(100% * 90 / 120);
+  transform: translateX(-100%);
+}

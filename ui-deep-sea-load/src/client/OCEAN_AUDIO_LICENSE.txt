@@ -1,0 +1,5 @@
+﻿Ocean ambience audio
+Source page: https://pixabay.com/sound-effects/nature-ocean-waves-bright-wet-crashes-cu-loop-bahamas-180520-24385/
+Original author: Freesound Community (via Pixabay), title "Ocean waves bright wet crashes cu loop BAHAMAS 180520".
+License: Pixabay Content License (royalty-free commercial use, no attribution required).
+Local derivative: transcoded to mono 64 kbps MP3 for package size; duration 2m08s, seamless loop.
